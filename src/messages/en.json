@@ -1,0 +1,60 @@
+{
+  "AppHeader": {
+    "title": "TỚ BÁN VỚ",
+    "poweredBy": "Powered by",
+    "ssre": "SSR Engineering",
+    "menu": "Menu",
+    "apps": "Apps",
+    "profile": "Profile"
+  },
+  "AppFooter": {
+    "copyright": "Copyright © SSR Engineering {year}. All Rights Reserved",
+    "cookiePolicy": "Cookie Policy",
+    "privacyPolicy": "Privacy Policy"
+  },
+  "UserProfile": {
+    "darkMode": "Dark mode",
+    "language": "Language",
+    "ar": "Arabic",
+    "en": "English",
+    "enGB": "English (UK)",
+    "enUS": "English (US)",
+    "frCA": "French Canadian",
+    "pl": "Polish",
+    "vi": "Vietnamese",
+    "salesAdvisor": "Sales Advisor",
+    "profile": "Profile",
+    "diary": "Diary",
+    "notifications": "Notifications",
+    "logout": "Logout"
+  },
+  "MainNav": {
+    "menu": "Menu",
+    "close": "Close",
+    "franchise": "Franchise",
+    "franchise-1": "Franchise 1",
+    "enterprise": "Enterprise",
+    "location": "Location",
+    "location-1": "Location 1",
+    "dashboard": "Dashboard",
+    "allLeads": "All Leads",
+    "allEnquiries": "All Enquiries",
+    "allCustomers": "All Customers",
+    "myLeads": "My Leads",
+    "myEnquiries": "My Enquiries",
+    "reports": "Reports",
+    "settings": "Settings",
+    "store": "Store",
+    "support": "Support",
+    "findCustomer": "Find Customer",
+    "newCustomer": "New Customer",
+    "selectEnterprise": "Select an enterprise",
+    "selectStore": "Select a store"
+  },
+  "Dashboard": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "greeting": "Hey! Hope you’re ready to tackle the day! Here's a quick overview to get you set.",
+    "greetingName": "Hey <b>{name}</b>! Hope you’re ready to tackle the day! Here's a quick overview to get you set."
+  }
+}

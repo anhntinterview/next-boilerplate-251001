@@ -4,10 +4,6 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* TODO: split into channels so we can use the Tailwind opacity modifier. */
-  /* e.g. --carbon-900: 52, 63, 69; */
-  /* https://tailwindcss.com/docs/customizing-colors#using-css-variables */
-
   --carbon-50: #f3f7f8;
   --carbon-100: #e1eaec;
   --carbon-200: #c7d7da;
@@ -216,6 +212,45 @@
   --text-success-primary: var(--success-600);
   --text-warning-primary: var(--signal-700);
   --fill-neutral-secondary: var(--base-white);
+  --state-selected-bg: var(--bg-brand-secondary);
+  --state-selected-border: var(--border-highlight-primary);
+  --state-selected-text: var(--text-highlight-primary);
+  --state-disabled-bg: var(--bg-neutral);
+  --state-disabled-border: var(--border-neutral-primary);
+  --state-disabled-text: var(--text-neutral-secondary);
+  --state-error-bg: var(--tail-100);
+  --state-error-border: var(--border-destructive-primary);
+  --state-error-text: var(--text-destructive-primary);
+  --state-error-ring: var(--bg-destructive-primary);
+  --state-success-bg: var(--bg-success-secondary);
+  --state-success-border: var(--border-success-primary);
+  --state-success-text: var(--text-success-primary);
+  --state-success-ring: var(--bg-success-primary);
+  --state-warning-bg: var(--signal-50);
+  --state-warning-border: var(--border-warning-primary);
+  --state-warning-text: var(--text-warning-primary);
+  --state-warning-ring: var(--bg-warning-primary);
+
+  /* Interaction tokens */
+  --opacity-disabled: 0.4;
+  --opacity-loading: 0.6;
+  --opacity-hover: 0.8;
+  --transition-fast: 100ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-base: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --shadow-focus: 0 0 0 3px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-color: var(--bg-brand-primary);
+  --focus-ring-opacity: 0.5;
+  --hit-target-min: 44px;
+  --scale-default: 1;
+  --scale-hover: 1.02;
+  --scale-active: 0.98;
 }
 
 .dark {
@@ -373,6 +408,14 @@
   --fill-neutral-secondary: var(--fill-neutral-secondary);
 }
 
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
 @layer base {
   *,
   ::after,
@@ -380,5 +423,10 @@
   ::backdrop,
   ::file-selector-button {
     border-color: var(--border-neutral-primary, currentColor);
+  }
+
+  button:not([disabled]),
+  [role="button"]:not([disabled]) {
+    cursor: pointer;
   }
 }

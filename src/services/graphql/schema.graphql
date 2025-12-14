@@ -1,0 +1,79 @@
+input CreateProductInput {
+  createdById: String
+  description: String
+  expiredAt: String
+  importedAt: String
+  name: String!
+  price: Float
+  salePrice: Float
+  sku: String
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Mutation {
+  createProduct(input: CreateProductInput!): Product!
+  deleteProduct(id: String!): Boolean!
+  updateProduct(id: String!, input: UpdateProductInput!): Product!
+  updateProductMetadata(input: UpdateProductMetadataInput!, productId: String!): ProductMetadataGQL!
+}
+
+type Product {
+  createdAt: String!
+  createdById: String
+  description: String
+  expiredAt: String
+  id: ID!
+  importedAt: String
+  metadataId: String
+  name: String!
+  price: Float
+  salePrice: Float
+  sku: String
+  updatedAt: String
+}
+
+type ProductFull {
+  metadata: ProductMetadataGQL
+  product: Product
+}
+
+type ProductMetadataGQL {
+  _id: ID
+  attributes: String
+  category: String
+  createdAt: DateTime
+  extra: String
+  images: [String!]
+  productId: String!
+  stockInfo: String
+  tags: [String!]!
+  updatedAt: DateTime
+}
+
+type Query {
+  productFull(id: String!): ProductFull
+  products(category: String): [ProductMetadataGQL!]!
+}
+
+input UpdateProductInput {
+  description: String
+  expiredAt: String
+  importedAt: String
+  name: String
+  price: Float
+  salePrice: Float
+  sku: String
+}
+
+input UpdateProductMetadataInput {
+  attributes: String
+  category: String
+  extra: String
+  images: [String!]
+  stockInfo: String
+  tags: [String!]
+}
