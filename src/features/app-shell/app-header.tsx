@@ -72,6 +72,8 @@ export function AppHeader() {
             <IconButton variant="ghost" aria-label={t("apps")}>
               <Apps />
             </IconButton>
+
+            <UserAvatarButton />
           </section>
         </div>
 

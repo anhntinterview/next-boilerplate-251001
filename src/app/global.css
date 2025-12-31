@@ -4,6 +4,8 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  --pink-50: #ffc2ce;
+  --pink-100: #dd869e;
   --carbon-50: #f3f7f8;
   --carbon-100: #e1eaec;
   --carbon-200: #c7d7da;
@@ -158,6 +160,8 @@
   --app-3: var(--indigo-default);
   --app-4: var(--vista-default);
   --app-5: var(--signal-default);
+  --bg-tbv-primary: var(--pink-100);
+  --bg-tbv-secondary: var(--pink-50);
   --bg-brand-primary-hover: var(--teal-700);
   --bg-brand-primary: var(--teal-600);
   --bg-brand-secondary-hover: var(--teal-300);
@@ -175,6 +179,8 @@
   --bg-warning-primary: var(--signal-500);
   --bg-white-primary: var(--base-white);
   --bg-white-secondary: var(--carbon-50);
+  --border-pink-primary: var(--pink-100);
+  --border-pink-secondary: var(--pink-50);
   --border-white-primary: var(--base-white);
   --border-destructive-primary: var(--tail-600);
   --border-highlight-primary: var(--teal-600);
@@ -259,6 +265,8 @@
   --app-3: var(--indigo-500);
   --app-4: var(--vista-default);
   --app-5: var(--signal-500);
+  --bg-tb-primary: var(--pink-100);
+  --bg-tbv-secondary: var(--pink-50);
   --bg-brand-primary-hover: var(--teal-700);
   --bg-brand-primary: var(--teal-600);
   --bg-brand-secondary-hover: var(--teal-default);
@@ -274,6 +282,8 @@
   --bg-success-primary: var(--success-600);
   --bg-success-secondary: var(--success-700);
   --bg-warning-primary: var(--signal-500);
+  --border-pink-primary: var(--pink-100);
+  --border-pink-secondary: var(--pink-50);
   --bg-white-primary: var(--carbon-default);
   --bg-white-secondary: var(--carbon-800);
   --border-white-primary: var(--carbon-default);
@@ -321,6 +331,8 @@
   --color-*: initial;
 
   --background-color-transparent: transparent;
+  --background-color-tbv-primary: var(--bg-tbv-primary);
+  --background-color-tbv-secondary: var(--bg-tbv-secondary);
   --background-color-brand-primary-hover: var(--bg-brand-primary-hover);
   --background-color-brand-primary: var(--bg-brand-primary);
   --background-color-brand-secondary: var(--bg-brand-secondary);
@@ -358,6 +370,8 @@
   --border-color-transparent: transparent;
   --border-color-destructive-primary: var(--border-destructive-primary);
   --border-color-highlight-primary: var(--border-highlight-primary);
+  --border-color-pink-primary: var(--border-pink-primary);
+  --border-color-pink-secondary: var(--border-pink-secondary);
   --border-color-white-primary: var(--border-white-primary);
   --border-color-neutral-primary: var(--border-neutral-primary);
   --border-color-neutral-secondary: var(--border-neutral-secondary);
@@ -381,6 +395,8 @@
   --text-color-warning-primary: var(--text-warning-primary);
   --text-color-link: var(--text-link);
   --text-color-link-hover: var(--text-link-hover);
+  --text-color-tbv-primary: var(--background-color-tbv-primary);
+  --text-color-tbv-secondary: var(--background-color-tbv-secondary);
   --text-color-brand-primary: var(--bg-brand-primary);
 
   --ring-color-brand-primary: var(--bg-brand-primary);
@@ -429,4 +445,15 @@
   [role="button"]:not([disabled]) {
     cursor: pointer;
   }
+}
+
+html {
+  font-family:
+    var(--font-tbv),
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-weight: 410; /* Nominee-LightCondensed */
 }
