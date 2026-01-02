@@ -1,8 +1,9 @@
 import { getLocale } from "next-intl/server";
 import { nominee } from "./font";
 import "./global.css";
-import { getCurrentUser } from "@/lib/auth";
-import { AuthProvider } from "./(auth)/auth-context";
+
+// import { getCurrentUser } from "@/lib/auth";
+// import { AuthProvider } from "./(auth)/auth-context";
 
 export default async function RootLayout(props: { children: React.ReactNode }) {
   if (
@@ -20,13 +21,13 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
 
   const locale = await getLocale();
 
-  const user = await getCurrentUser();
+  // const user = await getCurrentUser();
 
   return (
     <html className={nominee.variable} lang={locale}>
-      <AuthProvider initialUser={user}>
-        <body>{props.children}</body>
-      </AuthProvider>
+      {/* <AuthProvider initialUser={user}> */}
+      <body>{props.children}</body>
+      {/* </AuthProvider> */}
     </html>
   );
 }

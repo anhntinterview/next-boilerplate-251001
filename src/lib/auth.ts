@@ -11,7 +11,7 @@ export async function getCurrentUser(): Promise<AuthUser | null> {
     cache: "no-store",
   });
 
-  console.log(`res: `, res);
+  console.log(`res in getCurrentUser: `, res);
 
   if (!res.ok) return null;
   return res.json();

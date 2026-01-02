@@ -4,6 +4,7 @@ import { api } from "@/services/api/client";
 
 export async function POST(req: NextRequest) {
   try {
+    console.log(`Handler router Next JS`);
     const json = await req.json();
 
     const parsed = registerSchema.safeParse(json);
@@ -14,6 +15,8 @@ export async function POST(req: NextRequest) {
     const result = await api.POST("/api/auth/register", {
       body: parsed.data,
     });
+
+    console.log(`result in POST register: `, result);
 
     if (result.error) {
       return NextResponse.json(
@@ -28,6 +31,8 @@ export async function POST(req: NextRequest) {
         { status: 400 },
       );
     }
+
+    return NextResponse.json({ success: true }, { status: 200 });
   } catch {
     return NextResponse.json(
       { messages: "Internal server error" },
